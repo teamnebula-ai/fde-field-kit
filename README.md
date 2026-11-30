@@ -24,3 +24,7 @@ endorse them.
 ## License
 
 [CC BY 4.0](LICENSE). Use and adapt it; credit Team Nebula.
+
+## Linear ticket guard for agents
+
+The files under `.agents/hooks/`, with `.cursor/hooks.json`, `.claude/settings.json` and `.codex/hooks.json`, run a check before an AI agent opens a pull request in this repo. It applies only to the GitHub login listed in `.agents/hooks/linear-guard.json`; everyone else's sessions are unaffected. For that person, the PR description needs `Refs ENG-123` (or `Closes ENG-123`) on its own line. Where a Linear key is set up the issue is also looked up in Linear; elsewhere the line alone is enough. The files are copied from `teamnebula-ai/tmn-skills` (`hooks/install-linear-pr.py --vendor`): change them there, then copy again.
